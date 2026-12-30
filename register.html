@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% import "macros.html" as m %}{% block body %}<section class="card narrow"><h1>{{kind|title}} registration</h1><form method="post">{{m.token(csrf)}}
+<label>Full name<input name="name" required maxlength="80"></label>
+<label>Mobile number<input name="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10"></label>
+<label>Password (8+ characters)<input type="password" name="password" required minlength="8" autocomplete="new-password"></label>
+{% if kind=='student' %}<label>Parent's name<input name="parent" required></label>
+<label>Class / course<select name="level">{{m.options(LEVELS)}}</select></label>
+<label>Board<select name="board">{{m.options(BOARDS)}}</select></label>
+{% else %}<label>Subject you teach<input name="subject" required></label>{% endif %}
+<button>Register</button></form><p><a href="/login">Back to login</a></p></section>{% endblock %}

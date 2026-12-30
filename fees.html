@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% import "macros.html" as m %}{% block body %}<h1>Fees</h1><section class="card"><h2>Add fee</h2><form method="post">{{m.token(csrf)}}
+<label>For<select name="target" required><optgroup label="Whole batch">{% for b in batches %}<option value="batch:{{b.id}}">{{b.name}} (usual &#8377;{{b.fee}})</option>{% endfor %}</optgroup>
+<optgroup label="One student">{% for s in students %}<option value="student:{{s.id}}">{{s.name}} - {{s.level}} - {{s.phone}}</option>{% endfor %}</optgroup></select></label>
+<label>Title<input name="title" required placeholder="January 2027 fee"></label>
+<label>Amount (&#8377;)<input type="number" name="amount" min="1" required></label>
+<label>Due date<input type="date" name="due" required></label><button>Add fee</button></form></section>
+<section class="card"><h2>All fee entries</h2>{% for f in fees %}<div class="row"><div><b>{{f.name}} &ndash; {{f.title}} &ndash; &#8377;{{f.amount}}</b><small>{{f.level}} &middot; {{f.phone}} &middot; due {{f.due}}</small></div>
+{% if f.paid_on %}<a class="tag ok" href="/receipt/{{f.id}}">Paid {{f.paid_on}} ({{f.mode}})</a>{% else %}
+<form method="post" class="inline" action="/admin/fees/{{f.id}}/paid">{{m.token(csrf)}}<select name="mode"><option>Cash</option><option>UPI</option><option>Bank transfer</option></select><button>Mark paid</button></form>
+<form method="post" class="inline" action="/admin/fees/{{f.id}}/delete">{{m.token(csrf)}}<button class="danger">Delete</button></form>{% endif %}</div>
+{% else %}<p class="muted">No fees added.</p>{% endfor %}</section>{% endblock %}

@@ -1,0 +1,9 @@
+{% macro token(csrf) %}<input type="hidden" name="csrf" value="{{csrf}}">{% endmacro %}
+{% macro options(items) %}{% for i in items %}<option>{{i}}</option>{% endfor %}{% endmacro %}
+{% macro live_list(live, join_early=false) %}
+{% for l in live %}<div class="row"><div><b>{{l.title}}</b><small>{{l.batch}} &middot; {{l.when}} &middot; {{l.minutes}} min</small></div>
+{% if l.open or join_early %}<a class="btn" href="{{l.link}}" target="_blank" rel="noopener">{{'Join live' if l.open else 'Open link'}}</a>
+{% else %}<span class="tag">Opens 10 min before</span>{% endif %}</div>
+{% else %}<p class="muted">No upcoming live classes.</p>{% endfor %}{% endmacro %}
+{% macro notice_list(notices) %}{% for n in notices %}<div class="row"><div>{{n.body}}<small>{{n.created}}</small></div></div>
+{% else %}<p class="muted">No notices.</p>{% endfor %}{% endmacro %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% import "macros.html" as m %}{% block body %}<section class="card narrow"><h1>Login</h1><form method="post">{{m.token(csrf)}}
+<label>Mobile number (admin types: admin)<input name="phone" required autocomplete="username"></label>
+<label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+<button>Login</button></form>
+<p>New here? <a href="/register/student">Student registration</a> &middot; <a href="/register/teacher">Teacher registration</a></p>
+<p class="muted">Class 6&ndash;12 &middot; NEET &middot; JEE &middot; CBSE &middot; ICSE &middot; ISC &middot; UP Board</p></section>{% endblock %}

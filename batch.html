@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% import "macros.html" as m %}{% block body %}<h1>{{b.name}}</h1><p class="muted">{{b.level}} &middot; {{b.board}} &middot; {{b.timing}}</p><div class="grid">
+<section class="card"><h2>Schedule live class</h2><form method="post" action="/batch/{{b.id}}/live">{{m.token(csrf)}}
+<label>Topic<input name="title" required></label><label>Date and time (IST)<input type="datetime-local" name="starts" required></label>
+<label>Minutes<input type="number" name="minutes" value="60" min="10" max="300" required></label>
+<label>Google Meet / Zoom / YouTube Live link<input type="url" name="link" required placeholder="https://meet.google.com/..."></label><button>Schedule</button></form></section>
+<section class="card"><h2>Upcoming</h2>{% for l in live %}<div class="row"><div><a href="{{l.link}}" target="_blank" rel="noopener">{{l.title}}</a><small>{{l.when}}</small></div>
+<form method="post" class="inline" action="/batch/{{b.id}}/delete-live">{{m.token(csrf)}}<input type="hidden" name="id" value="{{l.id}}"><button class="danger">Cancel</button></form></div>{% else %}<p class="muted">None.</p>{% endfor %}</section>
+<section class="card"><h2>Study material</h2><form method="post" action="/batch/{{b.id}}/material">{{m.token(csrf)}}<label>Title<input name="title" required></label>
+<label>Link (Google Drive, YouTube...)<input type="url" name="link" required></label><button>Add</button></form>
+{% for x in materials %}<div class="row"><div><a href="{{x.link}}" target="_blank" rel="noopener">{{x.title}}</a></div><form method="post" class="inline" action="/batch/{{b.id}}/delete-material">{{m.token(csrf)}}<input type="hidden" name="id" value="{{x.id}}"><button class="danger">Delete</button></form></div>{% endfor %}</section>
+<section class="card"><h2>Students ({{students|length}})</h2>{% for s in students %}<div class="row"><div>{{s.name}}<small>{{s.level}} &middot; {{s.phone}}</small></div>
+{% if user.role=='admin' %}<form method="post" class="inline" action="/batch/{{b.id}}/remove">{{m.token(csrf)}}<input type="hidden" name="id" value="{{s.id}}"><button class="danger">Remove</button></form>{% endif %}</div>{% else %}<p class="muted">No students yet.</p>{% endfor %}</section>
+{% if user.role=='admin' %}<section class="card"><h2>Add students</h2><form method="post" action="/batch/{{b.id}}/enrol">{{m.token(csrf)}}
+{% for s in others %}<label class="check"><input type="checkbox" name="students" value="{{s.id}}"> {{s.name}} ({{s.level}}, {{s.board}})</label>{% else %}<p class="muted">No other approved students.</p>{% endfor %}<button>Add selected</button></form></section>
+<section class="card"><h2>Batch settings</h2><form method="post" action="/batch/{{b.id}}/teacher">{{m.token(csrf)}}<label>Teacher<select name="teacher_id"><option value="">None</option>{% for t in teachers %}<option value="{{t.id}}" {{'selected' if t.id==b.teacher_id}}>{{t.name}}</option>{% endfor %}</select></label><button>Save</button></form>
+<form method="post" action="/batch/{{b.id}}/delete" onsubmit="return confirm('Delete this batch, its classes and material?')">{{m.token(csrf)}}<button class="danger">Delete batch</button></form></section>{% endif %}</div>{% endblock %}

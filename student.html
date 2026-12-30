@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% import "macros.html" as m %}{% block body %}<h1>Hello, {{user.name}}</h1><p class="muted">{{user.level}} &middot; {{user.board}}</p>
+<div class="grid"><section class="card"><h2>Live classes</h2>{{m.live_list(live)}}</section>
+<section class="card"><h2>My classes</h2>{% for b in batches %}<div class="row"><div><b>{{b.name}}</b><small>{{b.level}} &middot; {{b.board}} &middot; {{b.timing}}<br>Teacher: {{b.teacher or 'Not assigned'}}</small></div></div>
+{% else %}<p class="muted">The admin has not added you to a batch yet.</p>{% endfor %}</section>
+<section class="card"><h2>Fees &middot; Due &#8377;{{due}}</h2>{% for f in fees %}<div class="row"><div><b>{{f.title}} &ndash; &#8377;{{f.amount}}</b><small>Due {{f.due}}</small></div>
+{% if f.paid_on %}<a class="tag ok" href="/receipt/{{f.id}}">Paid &middot; receipt</a>{% else %}<span class="tag bad">{{'Overdue' if f.due < today else 'Pending'}}</span>{% endif %}</div>
+{% else %}<p class="muted">No fee entries.</p>{% endfor %}</section>
+<section class="card"><h2>Study material</h2>{% for x in materials %}<div class="row"><div><a href="{{x.link}}" target="_blank" rel="noopener">{{x.title}}</a><small>{{x.batch}}</small></div></div>
+{% else %}<p class="muted">Nothing shared yet.</p>{% endfor %}</section>
+<section class="card"><h2>Notices</h2>{{m.notice_list(notices)}}</section></div>{% endblock %}

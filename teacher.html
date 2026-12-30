@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% import "macros.html" as m %}{% block body %}<h1>Hello, {{user.name}}</h1><div class="grid"><section class="card"><h2>My batches</h2>{% for b in batches %}<div class="row"><div><b>{{b.name}}</b><small>{{b.level}} &middot; {{b.board}} &middot; {{b.timing}} &middot; {{b.n}} students &middot; {{b.teacher or 'No teacher'}} &middot; &#8377;{{b.fee}}/month</small></div><a class="btn" href="/batch/{{b.id}}">Open</a></div>
+{% else %}<p class="muted">No batches yet.</p>{% endfor %}</section>
+<section class="card"><h2>Upcoming live classes</h2>{{m.live_list(live,true)}}</section>
+<section class="card"><h2>Notices</h2>{{m.notice_list(notices)}}</section></div>{% endblock %}

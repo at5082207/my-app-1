@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% import "macros.html" as m %}{% block body %}<h1>People</h1><form class="search"><input name="s" value="{{s}}" placeholder="Search name, mobile or class"><button>Search</button></form>
+<section class="card">{% for u in users %}<div class="row"><div><b>{{u.name}}</b><small>{{u.role|title}} &middot; {{u.phone}} &middot; {{u.level or u.subject}} {{u.board or ''}} {% if u.parent %}&middot; Parent: {{u.parent}}{% endif %} &middot; {{u.status}}</small></div>
+{% for a,label in [('approve','Approve'),('reset','Reset password'),('block','Block')] %}{% if not (a=='approve' and u.status=='active') and not (a=='block' and u.status=='blocked') %}
+<form method="post" class="inline" action="/admin/user/{{u.id}}/{{a}}">{{m.token(csrf)}}<input type="hidden" name="back" value="/admin/users"><button class="{{'danger' if a=='block' else ''}}">{{label}}</button></form>{% endif %}{% endfor %}</div>
+{% else %}<p class="muted">No one found.</p>{% endfor %}</section>{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% import "macros.html" as m %}{% block body %}<h1>Admin</h1><div class="stats"><div><b>{{stats.students}}</b>Students</div><div><b>{{stats.teachers}}</b>Teachers</div>
+<div><b>&#8377;{{stats.collected}}</b>Collected</div><div><b>&#8377;{{stats.pending}}</b>Pending</div></div>
+<div class="grid"><section class="card"><h2>New registrations</h2>{% for u in pending %}<div class="row"><div><b>{{u.name}}</b><small>{{u.role|title}} &middot; {{u.phone}} &middot; {{u.level or u.subject}} {{u.board or ''}}</small></div>
+<form method="post" class="inline" action="/admin/user/{{u.id}}/approve">{{m.token(csrf)}}<button>Approve</button></form>
+<form method="post" class="inline" action="/admin/user/{{u.id}}/reject">{{m.token(csrf)}}<button class="danger">Reject</button></form></div>
+{% else %}<p class="muted">Nothing waiting.</p>{% endfor %}</section>
+<section class="card"><h2>Batches</h2>{% for b in batches %}<div class="row"><div><b>{{b.name}}</b><small>{{b.level}} &middot; {{b.board}} &middot; {{b.timing}} &middot; {{b.n}} students &middot; {{b.teacher or 'No teacher'}} &middot; &#8377;{{b.fee}}/month</small></div><a class="btn" href="/batch/{{b.id}}">Open</a></div>
+{% else %}<p class="muted">No batches yet.</p>{% endfor %}</section>
+<section class="card"><h2>New batch</h2><form method="post" action="/admin/batch">{{m.token(csrf)}}
+<label>Batch name<input name="name" required placeholder="Class 11 Physics - Morning"></label>
+<label>Class / course<select name="level">{{m.options(LEVELS)}}</select></label>
+<label>Board<select name="board">{{m.options(BOARDS)}}</select></label>
+<label>Teacher<select name="teacher_id"><option value="">Assign later</option>{% for t in teachers %}<option value="{{t.id}}">{{t.name}} ({{t.subject}})</option>{% endfor %}</select></label>
+<label>Timing<input name="timing" placeholder="Mon-Fri 7-8 AM"></label>
+<label>Monthly fee (&#8377;)<input type="number" name="fee" min="0" required></label><button>Create batch</button></form></section>
+<section class="card"><h2>Notices</h2><form method="post" action="/admin/notice">{{m.token(csrf)}}<label>New notice<textarea name="body" required maxlength="500"></textarea></label><button>Post</button></form>
+{% for n in notices %}<div class="row"><div>{{n.body}}<small>{{n.created}}</small></div><form method="post" class="inline" action="/admin/notice/{{n.id}}/delete">{{m.token(csrf)}}<button class="danger">Delete</button></form></div>{% endfor %}</section>
+<section class="card"><h2>Upcoming live classes</h2>{{m.live_list(live,true)}}</section></div>{% endblock %}
